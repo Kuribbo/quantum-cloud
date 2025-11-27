@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Quantum Cloud Lab - Demo</title>
+</head>
+<body>
+  <h1>Quantum Cloud Lab — Demo</h1>
+  <div>
+    <h3>Create circuit (OpenQASM)</h3>
+    <textarea id="qasm" cols="80" rows="6">OPENQASM 2.0; include "qelib1.inc"; qreg q[1]; creg c[1]; h q[0]; measure q[0] -> c[0];</textarea><br>
+    <input id="name" placeholder="circuit name" value="hadamard-1q"/><br>
+    <button onclick="createCircuit()">Create circuit</button>
+    <div id="createResp"></div>
+  </div>
+
+  <div>
+    <h3>Circuits</h3>
+    <button onclick="listCircuits()">Refresh circuits</button>
+    <ul id="circuits"></ul>
+  </div>
+
+  <div>
+    <h3>Create Job</h3>
+    <input id="circuitId" placeholder="circuit id"/>
+    <button onclick="createJob()">Run job</button>
+    <div id="jobResp"></div>
+  </div>
+
+  <div>
+    <h3>Jobs</h3>
+    <button onclick="listJobs()">Refresh jobs</button>
+    <ul id="jobs"></ul>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
